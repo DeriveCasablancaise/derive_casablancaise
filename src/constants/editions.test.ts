@@ -34,8 +34,6 @@ describe('editions registry', () => {
 
   it('gives 2026 images only to categories that have their own', () => {
     const images = getEdition('2026').categoryImages!;
-    // no picture for En Marge yet, so it gets the brand tile
-    expect(images.autres).toBeUndefined();
     for (const k of Object.keys(images)) {
       expect(getEdition('2026').categories).toContain(k);
     }
@@ -73,7 +71,6 @@ describe('editions registry', () => {
       'performances',
       'cinema',
       'ateliers',
-      'exposition',
       'autres',
     ]);
     expect(list.map((k) => CATEGORIES[k].fr)).toEqual([
@@ -83,10 +80,9 @@ describe('editions registry', () => {
       'Performances',
       'Cinéma',
       'Ateliers',
-      'Expositions',
       'En Marge...',
     ]);
-    expect(CATEGORIES.exposition.ar).toBe('معارض');
+    expect('exposition' in CATEGORIES).toBe(false);
     expect(CATEGORIES.performances.ar).toBe('عروض أدائية');
   });
 
@@ -111,8 +107,8 @@ describe('editions registry', () => {
 
   it('isEditionCategory checks the list of the edition', () => {
     expect(isEditionCategory('2024', 'autres')).toBe(true);
-    expect(isEditionCategory('2024', 'exposition')).toBe(false);
-    expect(isEditionCategory('2026', 'exposition')).toBe(true);
+    expect(isEditionCategory('2024', 'performances')).toBe(false);
+    expect(isEditionCategory('2026', 'exposition')).toBe(false);
     expect(isEditionCategory('2026', 'autres')).toBe(true);
     expect(isEditionCategory('2026', 'lectures')).toBe(false);
     expect(isEditionCategory('2026', 'toString')).toBe(false);

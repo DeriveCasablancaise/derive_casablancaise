@@ -12,7 +12,6 @@ export const CATEGORIES = {
   ateliers: { fr: 'Ateliers', ar: 'ورش عمل' },
   autres: { fr: 'En Marge...', ar: 'أخرى' },
   // 2026 only
-  exposition: { fr: 'Expositions', ar: 'معارض' },
   performances: { fr: 'Performances', ar: 'عروض أدائية' },
   // old 2026 key, kept so stored posts stay valid; shown as musique
   concert: { fr: 'Concert', ar: 'حفل موسيقي' },
@@ -126,8 +125,7 @@ export const EDITIONS: Record<EditionYear, Edition> = {
     endDate: '2026-12-05',
     programmePdf: '/programme-2026.pdf',
     programmeReader: true,
-    // the 2024 order; performances takes the place of lectures,
-    // expositions the place of "En Marge...", which comes back last
+    // the 2024 order; performances takes the place of lectures
     categories: [
       'danse',
       'theatre',
@@ -135,7 +133,6 @@ export const EDITIONS: Record<EditionYear, Edition> = {
       'performances',
       'cinema',
       'ateliers',
-      'exposition',
       'autres',
     ],
     // a category without its own picture gets the plain brand tile
@@ -146,7 +143,6 @@ export const EDITIONS: Record<EditionYear, Edition> = {
       performances: '/assets/categories/2026/lectures.jpg',
       cinema: '/assets/categories/2026/cinema.png',
       ateliers: '/assets/categories/2026/ateliers.jpeg',
-      exposition: '/assets/categories/2026/expositions.jpeg',
       autres: '/assets/categories/2026/autres.jpeg',
     },
     categoryImageCredits: {
@@ -156,7 +152,6 @@ export const EDITIONS: Record<EditionYear, Edition> = {
       performances: '',
       cinema: '',
       ateliers: '',
-      exposition: '',
       autres: '',
     },
     poster: { src: '/images/affiche-2026.jpg', credit: '' },
