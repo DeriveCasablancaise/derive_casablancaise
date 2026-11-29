@@ -127,7 +127,7 @@ export const EDITIONS: Record<EditionYear, Edition> = {
     programmePdf: '/programme-2026.pdf',
     programmeReader: true,
     // the 2024 order; performances takes the place of lectures,
-    // expositions the place of "En Marge..."
+    // expositions the place of "En Marge...", which comes back last
     categories: [
       'danse',
       'theatre',
@@ -136,6 +136,7 @@ export const EDITIONS: Record<EditionYear, Edition> = {
       'cinema',
       'ateliers',
       'exposition',
+      'autres',
     ],
     // a category without its own picture gets the plain brand tile
     categoryImages: {
@@ -146,6 +147,7 @@ export const EDITIONS: Record<EditionYear, Edition> = {
       cinema: '/assets/categories/2026/cinema.png',
       ateliers: '/assets/categories/2026/ateliers.jpeg',
       exposition: '/assets/categories/2026/expositions.jpeg',
+      autres: '/assets/categories/2026/autres.jpeg',
     },
     categoryImageCredits: {
       danse: '',
@@ -155,6 +157,7 @@ export const EDITIONS: Record<EditionYear, Edition> = {
       cinema: '',
       ateliers: '',
       exposition: '',
+      autres: '',
     },
     poster: { src: '/images/affiche-2026.jpg', credit: '' },
   },
