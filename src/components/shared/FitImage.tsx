@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useState, type ReactNode, type SyntheticEvent } from 'react';
+import { useCallback, useState, type SyntheticEvent } from 'react';
 import { cn } from '@/lib/utils';
 import { DEFAULT_RATIO, ratioFrom } from '@/lib/image-ratio';
 
@@ -26,29 +26,6 @@ export const useImageRatios = () => {
 
   return { ratioOf, onLoadFor };
 };
-
-// Classes of a justified tile; its style comes from tileStyle(ratio).
-// Below 480px a tile takes the full width at its own ratio.
-export const justifiedTileClass =
-  'relative block min-w-0 max-w-full grow-[var(--tile-grow)] basis-[var(--tile-basis-sm)] md:basis-[var(--tile-basis)] max-[479px]:basis-full';
-
-// flex-wrap rows; the filler at the end soaks up the last row's free space,
-// so its tiles keep the target height instead of stretching across
-export const JustifiedGrid = ({
-  children,
-  className,
-}: {
-  children: ReactNode;
-  className?: string;
-}) => (
-  <div className={cn('flex flex-wrap gap-4 md:gap-6', className)}>
-    {children}
-    <div
-      aria-hidden="true"
-      className="h-0 basis-0 grow-[100000] max-[479px]:hidden"
-    />
-  </div>
-);
 
 // White text over black at 75% stays above 10:1 even on a pure white photo.
 // 'bottom' is for titles at the foot of a card, 'center' for centred titles.

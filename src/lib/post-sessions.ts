@@ -54,10 +54,20 @@ export const dayKey = (value: DateValue) =>
 
 const byStart = (a: PostSession, b: PostSession) => time(a.start) - time(b.start);
 
-// a post without sessions keeps its single start/end as one session
+const sessionKey = (s: PostSession) =>
+  [time(s.start), s.end ? time(s.end) : '', s.venueFr ?? '', s.venueAr ?? ''].join('|');
+
+// with sessions, only the sessions count (the post's own dates are their span);
+// a session saved twice is kept once. Without sessions, the start/end is one session.
 export const getPostSessions = (post: SessionSource): PostSession[] => {
   if (post.sessions && post.sessions.length > 0) {
-    return [...post.sessions].sort(byStart);
+    const seen = new Set<string>();
+    return [...post.sessions].sort(byStart).filter((s) => {
+      const key = sessionKey(s);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
   }
   if (!post.startDateTime) return [];
   return [{ start: post.startDateTime, end: post.endDateTime ?? undefined }];
@@ -124,21 +134,21 @@ export const formatCardLines = (
   isArabic: boolean,
 ): string[] => {
   const locale = isArabic ? arMA : fr;
-  const days: { date: Date; times: Date[] }[] = [];
-  for (const session of getPostSessions(post)) {
-    const date = fromFloatingUTC(session.start)!;
-    const prev = days[days.length - 1];
-    if (prev && prev.date.toDateString() === date.toDateString()) {
-      prev.times.push(date);
-    } else {
-      days.push({ date, times: [date] });
-    }
-  }
-
-  return days.map(({ date, times }) => {
+  const dayLabel = (date: Date) => {
     const dayNumber =
       !isArabic && date.getDate() === 1 ? '1er' : String(date.getDate());
-    const day = `${dayNumber} ${format(date, 'MMMM', { locale })}`;
+    return `${dayNumber} ${format(date, 'MMMM', { locale })}`;
+  };
+  // grouped by the printed day, so the same "4 décembre" never comes twice,
+  // even for sessions saved under another year
+  const days = new Map<string, Date[]>();
+  for (const session of getPostSessions(post)) {
+    const date = fromFloatingUTC(session.start)!;
+    const day = dayLabel(date);
+    days.set(day, [...(days.get(day) ?? []), date]);
+  }
+
+  return Array.from(days, ([day, times]) => {
     // sessions are sorted already; I drop repeats of the same time
     const hours = Array.from(
       new Set(

@@ -12,14 +12,7 @@ import { useRouter } from 'next/navigation';
 import ClientWrapper from '../PostWrapper';
 import { FallbackImage } from '../ImageFallback';
 import { PhotoCredit } from '../PhotoCredit';
-import {
-  JustifiedGrid,
-  Scrim,
-  justifiedTileClass,
-  textOnImageClass,
-  useImageRatios,
-} from '../FitImage';
-import { tileStyle } from '@/lib/image-ratio';
+import { Scrim, textOnImageClass } from '../FitImage';
 import { altWithCredit, creditFor } from '@/lib/photo-credits';
 import { ParentLink } from '@/components/shared/ParentLink';
 import SubCategorySelector from './SubcategorySelector';
@@ -96,7 +89,6 @@ const CategoryPostsClient: React.FC<CategoryPostsClientProps> = ({
   const [selectedSubCategory, setSelectedSubCategory] =
     useState<SubCategoryKey | null>(null);
   const router = useRouter();
-  const { ratioOf, onLoadFor } = useImageRatios();
 
   useEffect(() => {
     setPosts(initialPosts);
@@ -198,16 +190,13 @@ const CategoryPostsClient: React.FC<CategoryPostsClientProps> = ({
 
         <div className="w-full px-4">
           {displayedPosts.length > 0 ? (
-            <JustifiedGrid className="md:gap-6">
+            // the same columns as the edition tiles, every card 16:9
+            <div className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
               {displayedPosts.map((post, index) => {
                 const src = post.thumbnailImage || post.images?.[0];
                 const credit = creditFor(post.imageCredits, src);
                 return (
-                  <div
-                    key={post._id}
-                    className={justifiedTileClass}
-                    style={tileStyle(ratioOf(src))}
-                  >
+                  <div key={post._id} className="relative aspect-video w-full">
                     <motion.div
                       initial={{ opacity: 0, y: 30 }}
                       animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -217,7 +206,7 @@ const CategoryPostsClient: React.FC<CategoryPostsClientProps> = ({
                       }}
                       className="h-full w-full"
                     >
-                      {/* the whole card scales on hover, so the photo is never cropped */}
+                      {/* the whole card scales on hover */}
                       <Link
                         href={`/${locale}${postHref(edition, post._id)}`}
                         className="block h-full w-full relative overflow-hidden shadow-lg transition-transform duration-700 ease-out hover:scale-[1.03]"
@@ -225,9 +214,8 @@ const CategoryPostsClient: React.FC<CategoryPostsClientProps> = ({
                         <FallbackImage
                           src={src}
                           alt={altWithCredit(post.frenchTitle, credit, isArabic)}
-                          className="object-contain"
-                          sizes="(max-width: 479px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          onLoad={onLoadFor(src)}
+                          className="object-cover object-center"
+                          sizes="(max-width: 1023px) 50vw, 25vw"
                         />
                         <Scrim />
                         <PhotoCredit
@@ -260,7 +248,7 @@ const CategoryPostsClient: React.FC<CategoryPostsClientProps> = ({
                   </div>
                 );
               })}
-            </JustifiedGrid>
+            </div>
           ) : (
             <div className="flex flex-col items-center justify-center min-h-[400px] bg-[#E9EAEB] rounded-lg">
               <Calendar className="w-16 h-16 text-[rgb(9,65,66)] mb-4" />

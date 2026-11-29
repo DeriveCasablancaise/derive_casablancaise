@@ -100,7 +100,7 @@ const PostForm = ({ type, post, postId }: PostFormProps) => {
     post && type === 'Update'
       ? {
           ...post,
-          // an old 2026 key (concert, lectures) is offered as its new category
+          // an old 2026 key (concert, lectures, exposition) is offered as its new category
           postCategory: isEditionYear(post.yearOfEdition)
             ? resolveCategory(post.yearOfEdition, post.postCategory)
             : post.postCategory,

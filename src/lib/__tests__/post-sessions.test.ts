@@ -162,6 +162,36 @@ describe('formatCardLines', () => {
     expect(lines.join(' ')).not.toMatch(/\+\d/);
   });
 
+  it('uses only the sessions when the post date equals one of them', () => {
+    const expo = {
+      startDateTime: at('2026-12-04T18:00:00'),
+      endDateTime: at('2026-12-08T20:00:00'),
+      sessions: [{ start: at('2026-12-04T18:00:00') }],
+    };
+    expect(formatCardLines(expo, false)).toEqual(['4 décembre, 18h00']);
+  });
+
+  it('merges two identical sessions', () => {
+    const twice = days('2026-12-04T00:00:00', '2026-12-04T00:00:00');
+    expect(formatCardLines(twice, false)).toEqual(['4 décembre']);
+    expect(getPostSessions(twice)).toHaveLength(1);
+  });
+
+  it('keeps one line for the same day with different times', () => {
+    expect(
+      formatCardLines(
+        days('2026-12-04T18:00:00', '2026-12-04T00:00:00', '2026-12-04T20:00:00', '2026-12-04T18:00:00'),
+        false,
+      ),
+    ).toEqual(['4 décembre, 18h00 et 20h00']);
+  });
+
+  it('never repeats a day saved under another year', () => {
+    expect(formatCardLines(days('2025-12-04T18:00:00', '2026-12-04T18:00:00'), false)).toEqual([
+      '4 décembre, 18h00',
+    ]);
+  });
+
   it('is empty without any date', () => {
     expect(formatCardLines({}, false)).toEqual([]);
   });

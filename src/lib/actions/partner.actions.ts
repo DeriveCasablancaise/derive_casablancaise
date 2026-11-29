@@ -28,7 +28,6 @@ export type CreatePartnerParams = {
   hrefLink?: string;
   editions: EditionYear[];
   logoImage: string;
-  invertLogo?: boolean;
 };
 
 export type UpdatePartnerParams = {

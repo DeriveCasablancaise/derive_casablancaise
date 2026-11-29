@@ -24,7 +24,7 @@ const EditionCategoryPage = async ({
   const locale = await getLocale();
   const isArabic = locale === 'ar';
 
-  // an old 2026 key (concert, lectures) goes to its new category page
+  // an old 2026 key (concert, lectures, exposition) goes to its new category page
   if (isCategoryKey(categoryId)) {
     const target = resolveCategory(edition, categoryId);
     if (target !== categoryId) {

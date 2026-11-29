@@ -47,6 +47,7 @@ const PartnerSchema = new Schema({
     type: String,
     required: true,
   },
+  // no longer used, kept so stored documents stay valid
   invertLogo: {
     type: Boolean,
     default: false,

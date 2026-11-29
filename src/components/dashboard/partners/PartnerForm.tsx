@@ -20,7 +20,7 @@ import { containsBlobUrl, uploadFilesOrThrow } from '@/lib/upload-helpers';
 import { partnerFormSchema } from '@/lib/validator';
 import { createPartner, updatePartner } from '@/lib/actions/partner.actions';
 import FormActions from '../FormActions';
-import { FieldHelp, FieldLabel, notifyInvalid } from '../admin-ui';
+import { FieldLabel, notifyInvalid } from '../admin-ui';
 import { PartnerLogoUploader } from './PartnerLogoUploader';
 import { Checkbox } from '@/components/ui/checkbox';
 import { EDITION_YEARS } from '@/constants/editions';
@@ -46,7 +46,6 @@ const PartnerForm = ({ type, partner, partnerId }: PartnerFormProps) => {
           // an unmigrated partner still has to show its old edition ticked
           editions: getPartnerEditions(partner),
           logoImage: partner.logoImage,
-          invertLogo: partner.invertLogo ?? false,
         }
       : partnerDefaultValues;
 
@@ -233,31 +232,6 @@ const PartnerForm = ({ type, partner, partnerId }: PartnerFormProps) => {
                     setFile={setFile}
                   />
                 </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="invertLogo"
-            render={({ field }) => (
-              <FormItem className="w-full">
-                <div className="flex items-center gap-2 py-2">
-                  <Checkbox
-                    id="invert-logo"
-                    checked={field.value ?? false}
-                    onCheckedChange={(checked) =>
-                      field.onChange(checked === true)
-                    }
-                  />
-                  <label htmlFor="invert-logo" className="checkbox-label">
-                    Logo clair (inverser)
-                  </label>
-                </div>
-                <FieldHelp>
-                  À cocher pour un logo clair, peu lisible sur un fond clair.
-                </FieldHelp>
                 <FormMessage />
               </FormItem>
             )}

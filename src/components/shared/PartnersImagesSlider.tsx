@@ -96,26 +96,13 @@ const SliderInstance = ({ partners, isArabic }: SliderInstanceProps) => (
           rel={partner.hrefLink ? 'noopener noreferrer' : undefined}
           className="w-full h-full flex justify-center items-center relative"
         >
-          {/* Multiply turns white into the card's grey. The white backing
-              gives transparent logos something to screen against,
-              otherwise the overlay shows as a solid orange box. */}
-          <div className="relative w-full h-full p-6 bg-white isolate mix-blend-multiply">
+          {/* the logo in its own colours, on the card's grey */}
+          <div className="relative w-full h-full p-6">
             <Image
               fill
               alt={partner.frenchName}
               src={partner.logoImage || '/placeholder.svg'}
-              className={cn(
-                'object-contain p-1 transition-all duration-500 group-hover/card:scale-110',
-                // written out because Tailwind's filter utilities force
-                // their own order, with invert last
-                partner.invertLogo
-                  ? '[filter:invert(1)_grayscale(1)_contrast(1.3)]'
-                  : '[filter:grayscale(1)_contrast(1.3)]',
-              )}
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-brand-title mix-blend-screen pointer-events-none"
+              className="object-contain p-1 transition-all duration-500 group-hover/card:scale-110"
             />
           </div>
 

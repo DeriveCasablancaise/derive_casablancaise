@@ -4,8 +4,6 @@ import {
   fitWidth,
   fitWidthCss,
   ratioFrom,
-  tileFlex,
-  tileStyle,
   whiteOnScrimOverWhite,
 } from './image-ratio';
 
@@ -23,37 +21,6 @@ describe('ratioFrom', () => {
     expect(ratioFrom(10, Infinity)).toBe(DEFAULT_RATIO);
     expect(ratioFrom(undefined, 10)).toBe(DEFAULT_RATIO);
     expect(ratioFrom(null, null, 1)).toBe(1);
-  });
-});
-
-describe('tileFlex', () => {
-  it('grows by the ratio and starts at ratio x row height', () => {
-    expect(tileFlex(1.5, 260)).toEqual({ grow: 1.5, basis: 390 });
-    expect(tileFlex(0.75, 180)).toEqual({ grow: 0.75, basis: 135 });
-  });
-
-  it('treats a broken ratio as the 4/3 default', () => {
-    expect(tileFlex(NaN, 180)).toEqual({ grow: 4 / 3, basis: 240 });
-    expect(tileFlex(0, 180)).toEqual({ grow: 4 / 3, basis: 240 });
-  });
-
-  it('gives tiles of one row the same height once they grow', () => {
-    // two tiles in a 1000px row, no gap
-    const a = tileFlex(1.5, 260);
-    const b = tileFlex(0.75, 260);
-    const extra = 1000 - a.basis - b.basis;
-    const wa = a.basis + (extra * a.grow) / (a.grow + b.grow);
-    const wb = b.basis + (extra * b.grow) / (a.grow + b.grow);
-    expect(wa / 1.5).toBeCloseTo(wb / 0.75);
-  });
-
-  it('writes the style vars for both row heights', () => {
-    expect(tileStyle(2)).toMatchObject({
-      aspectRatio: '2',
-      '--tile-grow': '2',
-      '--tile-basis': '520px',
-      '--tile-basis-sm': '360px',
-    });
   });
 });
 

@@ -34,8 +34,10 @@ describe('editions registry', () => {
 
   it('gives 2026 images only to categories that have their own', () => {
     const images = getEdition('2026').categoryImages!;
+    // En Marge has no 2026 picture yet, it gets the brand tile
+    expect(images.autres).toBeUndefined();
     expect(images.exposition).toBeUndefined();
-    expect(images.performances).toBeUndefined();
+    expect(getEdition('2026').categoryImageCredits!.autres).toBe('');
     for (const k of Object.keys(images)) {
       expect(getEdition('2026').categories).toContain(k);
     }
@@ -73,7 +75,7 @@ describe('editions registry', () => {
       'performances',
       'cinema',
       'ateliers',
-      'exposition',
+      'autres',
     ]);
     expect(list.map((k) => CATEGORIES[k].fr)).toEqual([
       'Danse',
@@ -82,8 +84,9 @@ describe('editions registry', () => {
       'Performances',
       'Cinéma',
       'Ateliers',
-      'Expositions',
+      'En Marge...',
     ]);
+    expect(CATEGORIES.autres.ar).toBe('على الهامش');
     expect(CATEGORIES.exposition.ar).toBe('معارض');
     expect(CATEGORIES.performances.ar).toBe('عروض أدائية');
   });
@@ -91,13 +94,19 @@ describe('editions registry', () => {
   it('reads old 2026 keys under their new category, in 2026 only', () => {
     expect(resolveCategory('2026', 'concert')).toBe('musique');
     expect(resolveCategory('2026', 'lectures')).toBe('performances');
+    expect(resolveCategory('2026', 'exposition')).toBe('autres');
     expect(resolveCategory('2026', 'danse')).toBe('danse');
+    expect(resolveCategory('2024', 'exposition')).toBe('exposition');
     expect(resolveCategory('2024', 'lectures')).toBe('lectures');
     expect(resolveCategory('2022', 'musique')).toBe('musique');
     expect(storedCategoryKeys('2026', 'musique')).toEqual(['musique', 'concert']);
     expect(storedCategoryKeys('2026', 'performances')).toEqual([
       'performances',
       'lectures',
+    ]);
+    expect(storedCategoryKeys('2026', 'autres')).toEqual([
+      'autres',
+      'exposition',
     ]);
     expect(storedCategoryKeys('2024', 'lectures')).toEqual(['lectures']);
   });
@@ -110,8 +119,8 @@ describe('editions registry', () => {
   it('isEditionCategory checks the list of the edition', () => {
     expect(isEditionCategory('2024', 'autres')).toBe(true);
     expect(isEditionCategory('2024', 'exposition')).toBe(false);
-    expect(isEditionCategory('2026', 'exposition')).toBe(true);
-    expect(isEditionCategory('2026', 'autres')).toBe(false);
+    expect(isEditionCategory('2026', 'autres')).toBe(true);
+    expect(isEditionCategory('2026', 'exposition')).toBe(false);
     expect(isEditionCategory('2026', 'toString')).toBe(false);
   });
 
